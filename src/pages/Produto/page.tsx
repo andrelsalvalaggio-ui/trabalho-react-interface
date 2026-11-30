@@ -51,7 +51,7 @@ export default function Produto() {
   });
 
   useEffect(() => {
-      localStorage.setItem('isLogado', JSON.stringify(favoritado));
+      localStorage.setItem('favoritado', JSON.stringify(favoritado));
   }, [favoritado]);
 
   return (
