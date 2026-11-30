@@ -64,7 +64,7 @@ export function DesktopHeader({
             </DropdownMenu>
             <MenuLink path="/#ofertas-do-dia">Ofertas</MenuLink>
             <DropdownMenu>
-              <DropdownMenuTrigger className="flex items-center" render={<SubMenu>Categorias</SubMenu>} />
+              <DropdownMenuTrigger className="flex items-center" render={<SubMenu>Vender</SubMenu>} />
               <DropdownMenuContent align="start" className="w-80">
                 <DropdownMenuGroup className="*:p-3">
                   <DropdownMenuItem render={<Link to="/vender" />} className="cursor-pointer">
