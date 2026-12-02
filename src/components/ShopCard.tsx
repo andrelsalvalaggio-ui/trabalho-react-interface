@@ -5,6 +5,7 @@ import {
   Card, CardContent, CardDescription,
   CardFooter, CardHeader, CardTitle
 } from "../ui/card";
+import { getResponsiveImageMeta } from "../data/responsiveImages";
 
 export interface ShopCardProps {
   id?: string;
@@ -20,6 +21,8 @@ export interface ShopCardProps {
   className?: string;
   oldPrice?: string;
   discount?: string;
+  isLcp?: boolean;
+  eager?: boolean;
   details?: {
     Titulo1?: string;
     Desc1?: string;
@@ -46,8 +49,11 @@ export function ShopCard({
   className = "",
   oldPrice,
   discount,
+  isLcp = false,
+  eager = false,
   details,
 } : ShopCardProps) {
+  const responsiveImage = getResponsiveImageMeta(image);
   const categoriasDoProduto = categorias?.length
     ? categorias
     : categoria
@@ -120,11 +126,13 @@ export function ShopCard({
       <CardContent className="h-full">
         <img
           src={image}
+          srcSet={responsiveImage?.srcSet}
+          sizes={responsiveImage?.cardSizes}
           alt={title}
-          width="224"
-          height="224"
-          loading={id === "recent-fone-bluetooth" ? "eager" : "lazy"}
-          fetchPriority={id === "recent-fone-bluetooth" ? "high" : "auto"}
+          width={responsiveImage?.width ?? 224}
+          height={responsiveImage?.height ?? 224}
+          loading={isLcp || eager ? "eager" : "lazy"}
+          fetchPriority={isLcp ? "high" : undefined}
           decoding="async"
           className="mx-auto h-36 w-full max-w-36 object-contain sm:h-56 sm:w-56 sm:max-w-none"
         />

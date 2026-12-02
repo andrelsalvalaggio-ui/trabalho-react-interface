@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import {
   BadgeCheckIcon,
   BellIcon,
@@ -23,12 +24,15 @@ import {
   InputGroupAddon,
   InputGroupInput,
 } from "../../ui/input-group";
-import { CartPopover } from "../CartPopover";
 import Logo from "../Logo";
 import { MenuLink, SubMenu } from "../MenuLink";
 import type { HeaderProps } from "./types";
 import { categorias } from "../../data/products";
 import { Link } from "react-router-dom";
+
+const CartPopover = lazy(() =>
+  import("../CartPopover").then((module) => ({ default: module.CartPopover })),
+);
 
 export function DesktopHeader({
   isLogado,
@@ -108,7 +112,9 @@ export function DesktopHeader({
               <Button variant="ghost" size="icon" className="cursor-pointer" aria-label="Notificações">
                 <BellIcon />
               </Button>
-              <CartPopover />
+              <Suspense fallback={null}>
+                <CartPopover />
+              </Suspense>
               <DropdownMenu>
                 <DropdownMenuTrigger
                   render={

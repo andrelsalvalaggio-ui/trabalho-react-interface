@@ -16,12 +16,16 @@ export function InicioCarousel() {
                 className="w-full min-w-0 max-w-305"
             >
                 <CarouselContent className="flex -ml-6 p-2">
-                    {produtos.map((produto) => (
+                    {produtos.map((produto, index) => (
                         <CarouselItem
                             key={produto.id}
                             className="basis-[84%] pl-6 sm:basis-1/2 md:basis-1/3 lg:basis-1/3 xl:basis-1/4"
                         >
-                            <ShopCard {...produto} />
+                            <ShopCard
+                                {...produto}
+                                isLcp={index === 0}
+                                eager={index === 1}
+                            />
                         </CarouselItem>
                     ))}
                 </CarouselContent>

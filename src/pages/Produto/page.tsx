@@ -11,6 +11,7 @@ import { useCart } from "../../contexts/CartContext";
 import { useTheme } from "../../contexts/ThemeContext";
 import type { ShopCardProps } from "../../components/ShopCard";
 import { getMockProduct, getProducts } from "../../data/products";
+import { getResponsiveImageMeta } from "../../data/responsiveImages";
 
 function getDefaultProduct(): ShopCardProps {
   const product = getMockProduct("fallback-headset-pulse-x");
@@ -44,6 +45,8 @@ export default function Produto() {
 
   const productId = product.title;
   const cartItem = isCart(productId);
+  const imageSrc = product.image || headset;
+  const responsiveImage = getResponsiveImageMeta(imageSrc);
 
   const [favoritado, setFavorito] = useState(() => {
       const saved = localStorage.getItem('favoritado');
@@ -73,10 +76,14 @@ export default function Produto() {
               Mais vendido
             </span>
             <img
-              src={product.image || headset}
+              src={imageSrc}
+              srcSet={responsiveImage?.srcSet}
+              sizes={responsiveImage ? "(max-width: 639px) 75vw, 448px" : undefined}
               alt={product.title}
-              width="448"
-              height="448"
+              width={responsiveImage?.width ?? 448}
+              height={responsiveImage?.height ?? 448}
+              fetchPriority="high"
+              decoding="async"
               className="max-h-105 w-full object-contain"
             />
           </div>

@@ -23,8 +23,14 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     localStorage.setItem("darkMode", String(darkMode));
 
-    document.documentElement.classList.toggle("dark", darkMode);
-    document.documentElement.classList.toggle("light", !darkMode);
+    const root = document.documentElement;
+    const expectedClass = darkMode ? "dark" : "light";
+    const oppositeClass = darkMode ? "light" : "dark";
+
+    if (!root.classList.contains(expectedClass) || root.classList.contains(oppositeClass)) {
+      root.classList.toggle("dark", darkMode);
+      root.classList.toggle("light", !darkMode);
+    }
   }, [darkMode]);
 
   function toggleDarkMode() {

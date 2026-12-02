@@ -5,6 +5,7 @@ import { Header } from "../../components/Header";
 import Footer from "../../components/Footer";
 import { Card, CardContent } from "../../ui/card";
 import { getProducts, getProductCategories, type ManagedProduct } from "../../data/products";
+import { getResponsiveImageMeta } from "../../data/responsiveImages";
 
 function formatarPreco(preco: string | number): string {
     const valor = Number(String(preco).replace(",", "."));
@@ -61,7 +62,9 @@ export default function Pesquisa() {
 
                 {resultados.length > 0 ? (
                     <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                        {resultados.map((produto) => (
+                        {resultados.map((produto, index) => {
+                            const responsiveImage = getResponsiveImageMeta(produto.image);
+                            return (
                             <Link
                                 key={produto.id}
                                 to={`/produto?id=${encodeURIComponent(produto.id)}`}
@@ -72,9 +75,13 @@ export default function Pesquisa() {
                                     <div className="flex h-56 items-center justify-center bg-muted/30 p-4">
                                         <img
                                             src={produto.image}
+                                            srcSet={responsiveImage?.srcSet}
+                                            sizes={responsiveImage ? "(max-width: 639px) 224px, 224px" : undefined}
                                             alt={produto.title}
-                                            width="224"
-                                            height="224"
+                                            width={responsiveImage?.width ?? 224}
+                                            height={responsiveImage?.height ?? 224}
+                                            loading={index < 2 ? "eager" : "lazy"}
+                                            decoding="async"
                                             className="h-full w-full object-contain"
                                         />
                                     </div>
@@ -102,7 +109,8 @@ export default function Pesquisa() {
                                     </CardContent>
                                 </Card>
                             </Link>
-                        ))}
+                            );
+                        })}
                     </div>
                 ) : (
                     <div className="mt-12 flex flex-col items-center justify-center rounded-xl border border-dashed p-12 text-center">

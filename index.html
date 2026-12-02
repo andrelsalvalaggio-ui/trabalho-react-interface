@@ -9,6 +9,14 @@
       content="Compre com simplicidade na SimpleShop. Explore produtos e encontre o que procura em uma experiência de compra fácil e intuitiva."
     />
     <title>SimpleShop - Compre com simplicidade</title>
+    <script>
+      try {
+        var isDark = localStorage.getItem("darkMode") !== "false";
+        document.documentElement.classList.add(isDark ? "dark" : "light");
+      } catch {
+        document.documentElement.classList.add("dark");
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
