@@ -73,6 +73,8 @@ export default function Pesquisa() {
                                         <img
                                             src={produto.image}
                                             alt={produto.title}
+                                            width="224"
+                                            height="224"
                                             className="h-full w-full object-contain"
                                         />
                                     </div>

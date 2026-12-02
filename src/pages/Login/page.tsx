@@ -1,40 +1,17 @@
 
-import { BrowserRouter, Routes, Route, Navigate, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { Button } from "../../ui/button.tsx";
 import { Label } from "../../ui/label.tsx";
 import { Input } from "../../ui/input.tsx";
 import { Header } from "../../components/Header.tsx";
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "../../ui/card.tsx";
-import PaginaInicial from "../Inicio/page.tsx";
-import Produto from "../Produto/page.tsx";
-import Vender from "../Vender/page.tsx";
 import google from "../../assets/google.svg";
 import { useEffect, useState, type FormEvent } from "react";
 import { Eye, EyeOff, Headphones, ShieldCheck, Truck } from "lucide-react";
-import Pesquisa from "../Pesquisa/page.tsx";
-import Carrinho from "../Carrinho/page.tsx";
-import MeusAnuncios from "../MeusAnuncios/page.tsx";
 import Logo from "../../components/Logo.tsx";
 import Footer from "../../components/Footer.tsx";
 
-function App() {
-  return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<PaginaInicial />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/inicio" element={<Navigate to="/" replace />} />
-        <Route path="/produto" element={<Produto />} />
-        <Route path="/vender" element={<Vender />} />
-        <Route path="/pesquisa" element={<Pesquisa />} />
-        <Route path="/carrinho" element={<Carrinho />} />
-        <Route path="/meus-anuncios" element={<MeusAnuncios />} />
-      </Routes>
-    </BrowserRouter>
-  );
-}
-
-function Login() {
+export default function Login() {
   const [mostrarSenha, setMostrarSenha] = useState(false);
   const navigate = useNavigate();
   const [erroEmail, setErroEmail] = useState(false);
@@ -213,6 +190,8 @@ function Login() {
                   <img
                     src={google}
                     alt=""
+                    width="16"
+                    height="16"
                     className="h-4 w-4"
                   />
                   Entrar com o Google
@@ -226,5 +205,3 @@ function Login() {
     </>
   );
 }
-
-export default App;

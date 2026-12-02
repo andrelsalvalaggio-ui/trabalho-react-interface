@@ -16,6 +16,8 @@ export default function Logo({ link = true, setDarkMode, ...props }: React.Compo
             <img
                 src={logoDarkMode ? logoDark : logoWhite}
                 alt="Logo SimpleShop"
+                width="291"
+                height="60"
                 {...props}
             />
         </Link>

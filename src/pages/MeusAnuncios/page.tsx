@@ -46,6 +46,8 @@ export default function MeusAnuncios() {
                   <img
                     src={anuncio.image}
                     alt={anuncio.title}
+                    width="224"
+                    height="224"
                     className="h-full w-full object-contain"
                   />
                 </div>

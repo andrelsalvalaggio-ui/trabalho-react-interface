@@ -75,6 +75,8 @@ export default function Produto() {
             <img
               src={product.image || headset}
               alt={product.title}
+              width="448"
+              height="448"
               className="max-h-105 w-full object-contain"
             />
           </div>

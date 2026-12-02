@@ -43,6 +43,8 @@ export function CartPopover() {
                 <img
                   src={item.image}
                   alt={item.title}
+                  width="56"
+                  height="56"
                   className="size-14 shrink-0 rounded-md border border-border bg-card object-contain"
                 />
                 <div className="min-w-0 flex-1">

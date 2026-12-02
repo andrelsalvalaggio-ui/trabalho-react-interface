@@ -47,6 +47,8 @@ export default function Carrinho() {
                       <img
                         src={item.image}
                         alt={item.title}
+                        width="96"
+                        height="96"
                         className="size-20 shrink-0 rounded-md bg-muted/30 object-contain p-2 sm:size-24"
                       />
                       <div className="min-w-0 flex-1">

@@ -115,12 +115,17 @@ export function InicioBannerCarousel() {
                         aria-label={`Ir para o banner ${index + 1}`}
                         aria-current={current === index ? "true" : undefined}
                         onClick={() => api?.scrollTo(index)}
-                        className={`h-2.5 rounded-full transition-all ${
-                            current === index
-                                ? "w-7 bg-white"
-                                : "w-2.5 bg-white/50 hover:bg-white/80"
-                        }`}
-                    />
+                        className="flex size-6 items-center justify-center rounded-full"
+                    >
+                        <span
+                            aria-hidden="true"
+                            className={`h-2.5 rounded-full transition-all ${
+                                current === index
+                                    ? "w-7 bg-white"
+                                    : "w-2.5 bg-white/50 hover:bg-white/80"
+                            }`}
+                        />
+                    </button>
                 ))}
             </div>
         </Carousel>

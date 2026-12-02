@@ -1,7 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './globals.css'
-import App from './pages/Login/page.tsx'
+import App from './App.tsx'
 import { ThemeProvider } from './contexts/ThemeContext.tsx'
 import { CartProvider } from './contexts/CartContext.tsx'
 import { initializeProducts } from './data/products.ts'

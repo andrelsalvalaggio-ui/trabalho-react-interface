@@ -202,6 +202,8 @@ export default function Vender() {
                                     <img
                                         src={imagem}
                                         alt="Pré-visualização do produto"
+                                        width="448"
+                                        height="448"
                                         className="max-h-105 w-full object-contain"
                                     />
                                 ) : (
